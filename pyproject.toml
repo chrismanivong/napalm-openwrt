@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "napalm-openwrt"
+version = "0.1.0"
+description = "NAPALM driver for OpenWrt routers/access-points"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.8"
+authors = [
+    { name = "Christian Manivong" },
+]
+classifiers = [
+    "Topic :: Utilities",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+]
+dependencies = [
+    "napalm>=4.0.0",
+    "napalm_device_types>=0.1.0",
+    "netmiko>=4.0.0",
+    "netaddr",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "black",
+    "ruff",
+]
+
+[project.entry-points."napalm.drivers"]
+openwrt = "napalm_openwrt:OpenWrtDriver"
+
+[project.urls]
+Repository = "https://github.com/napalm-automation-community/napalm-openwrt"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["napalm_openwrt*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py38"
